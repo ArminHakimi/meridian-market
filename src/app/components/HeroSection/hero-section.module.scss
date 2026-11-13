@@ -1,0 +1,143 @@
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 390px;
+  padding: 38px max(calc((100vw - 1180px) / 2), 8vw) 36px;
+  overflow: hidden;
+  background: #edf1e9;
+}
+.heroCopy { z-index: 1; align-self: center; padding: 10px 0 18px; }
+.eyebrow { color: #7d897f; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.hero .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrowDot { width: 7px; height: 7px; border-radius: 50%; background: #78977f; }
+.hero h1 {
+  margin: 20px 0 13px;
+  font-family: var(--serif);
+  font-size: clamp(46px, 5.2vw, 66px);
+  font-weight: 400;
+  letter-spacing: -.065em;
+  line-height: .96;
+}
+.hero h1 em { color: #748876; font-weight: 400; }
+.heroCopy > p { max-width: 355px; margin: 0 0 22px; color: #69756d; font-size: 13px; line-height: 1.7; }
+.buttonDark {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  padding: 0 17px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: var(--green-dark);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .16s ease, transform .16s ease;
+}
+.buttonDark:hover { transform: translateY(-1px); background: #315645; }
+.heroNote {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 26px;
+  color: #79837b;
+  font-size: 10px;
+}
+.heroNote strong { color: #46564b; }
+.avatarStack { display: flex; padding-left: 1px; }
+.avatarStack i {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  margin-left: -3px;
+  place-items: center;
+  border: 2px solid #edf1e9;
+  border-radius: 50%;
+  background: #dbc1a5;
+  color: #594b3d;
+  font-size: 8px;
+  font-style: normal;
+}
+.avatarStack i:nth-child(2) { background: #b6c4ac; }
+.avatarStack i:nth-child(3) { background: #d7aaa2; }
+.heroArt { position: relative; display: flex; min-height: 316px; align-items: center; justify-content: center; }
+.heroSun {
+  position: absolute;
+  top: 10px;
+  right: 14%;
+  width: 290px;
+  height: 290px;
+  border-radius: 50%;
+  background: #d9e3d3;
+}
+.heroProductCard {
+  position: relative;
+  display: grid;
+  width: min(335px, 85%);
+  height: 266px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 48% 48% 8px 8px;
+  background: linear-gradient(147deg,#d9d4e4 0%,#bdb3ce 52%,#aaa0bd 100%);
+  box-shadow: 0 22px 40px #52694c1c;
+  transform: rotate(2deg);
+}
+.heroProductCard::before {
+  position: absolute;
+  top: 31px;
+  left: 29px;
+  width: 64px;
+  height: 1px;
+  background: #ffffff8a;
+  content: "";
+}
+.heroProductEmoji { font-size: 116px; filter: drop-shadow(0 13px 10px #4e456d33); transform: rotate(-8deg); }
+.heroProductTag {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 11px 13px;
+  border: 1px solid #ffffff8c;
+  border-radius: 4px;
+  background: #ffffffc4;
+  backdrop-filter: blur(7px);
+}
+.heroProductTag span { color: #758076; font-size: 8px; letter-spacing: .12em; }
+.heroProductTag strong { font-family: var(--serif); font-size: 14px; font-weight: 400; }
+.heroProductTag del { margin-left: 5px; color: #89918a; }
+.heroSticker {
+  position: absolute;
+  top: 39px;
+  right: 3%;
+  display: grid;
+  width: 82px;
+  height: 82px;
+  place-content: center;
+  border: 1px solid #8e9b86;
+  border-radius: 50%;
+  background: #f0f1e8;
+  color: #51644f;
+  text-align: center;
+  transform: rotate(9deg);
+}
+.heroSticker span:first-child { font-family: var(--serif); font-size: 13px; font-style: italic; line-height: 1.05; }
+.stickerStar { margin-top: 2px; font-size: 12px; }
+.heroCaption {
+  position: absolute;
+  right: 7%;
+  bottom: 4px;
+  color: #79837c;
+  font-size: 8px;
+  letter-spacing: .14em;
+}

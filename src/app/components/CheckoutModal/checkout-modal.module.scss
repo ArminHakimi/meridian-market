@@ -1,0 +1,110 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 22, 18, 0.2);
+  z-index: 30;
+}
+.checkoutModal {
+  width: min(92vw, 520px);
+  background: #f8faf7;
+  border-radius: 16px;
+  padding: 22px 20px 18px;
+  box-shadow: 0 22px 50px rgba(27, 29, 25, 0.1);
+}
+.drawerHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.eyebrow { color: #7d897f; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.drawerHeading h2 {
+  margin: 8px 0 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 400;
+}
+.iconButton {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+.checkoutIntro { margin: 12px 0 18px; color: #67756d; font-size: 12px; }
+.reviewItems {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 0 14px;
+  border-top: 1px solid #e6e9e1;
+  border-bottom: 1px solid #e6e9e1;
+}
+.reviewItems > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #46564b;
+  font-size: 12px;
+}
+.reviewItems i { color: #8d978e; font-style: normal; }
+.reviewTotal {
+  padding-top: 8px;
+  color: #23392e;
+  font-size: 13px;
+  font-weight: 700;
+}
+.checkoutForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+.checkoutForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #53625a;
+  font-size: 11px;
+}
+.checkoutForm input, .checkoutForm textarea {
+  border: 1px solid #dde3d8;
+  border-radius: 8px;
+  padding: 10px 11px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+.confirmCheck {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px;
+}
+.confirmCheck input { width: 16px; height: 16px; margin-top: 2px; }
+.inlineError {
+  margin: 0;
+  color: #a74435;
+  font-size: 11px;
+}
+.checkoutButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--green-dark);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.checkoutNote { color: #7a877e; font-size: 10px; }

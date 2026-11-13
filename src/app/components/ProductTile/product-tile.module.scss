@@ -1,0 +1,103 @@
+.productCard { min-width: 0; }
+.productArt {
+  position: relative;
+  display: grid;
+  height: 181px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+}
+.productArt::before {
+  position: absolute;
+  width: 142px;
+  height: 142px;
+  border: 1px solid #ffffff60;
+  border-radius: 50%;
+  content: "";
+}
+.productArt::after {
+  position: absolute;
+  width: 103px;
+  height: 103px;
+  border: 1px solid #ffffff70;
+  border-radius: 50%;
+  content: "";
+}
+.artLavender { background: #e8e2ee; }
+.artPeach { background: #f0e2d9; }
+.artSand { background: #eee9dc; }
+.artMint { background: #dce9e2; }
+.artRose { background: #eee1df; }
+.artSage { background: #e2e8d9; }
+.productArtEmoji {
+  z-index: 1;
+  font-size: 70px;
+  filter: drop-shadow(0 10px 8px #30352d1a);
+  transition: transform .2s ease;
+}
+.productCard:hover .productArtEmoji { transform: translateY(-3px) rotate(-4deg); }
+.productBadge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  padding: 5px 7px;
+  border-radius: 2px;
+  background: #f8f6efdb;
+  color: #65756a;
+  font-size: 8px;
+}
+.quickAdd {
+  position: absolute;
+  z-index: 2;
+  right: 9px;
+  bottom: 9px;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #fbfbf7;
+  color: var(--green-dark);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity .16s ease, transform .16s ease;
+}
+.productCard:hover .quickAdd, .quickAdd:focus-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.productMeta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 1px;
+}
+.productCategory {
+  color: #899389;
+  font-size: 8px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.productMeta h3 {
+  margin: 5px 0 4px;
+  font-family: var(--serif);
+  font-size: 15px;
+  font-weight: 400;
+}
+.productMeta p {
+  max-width: 195px;
+  margin: 0;
+  color: #818a82;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.productPrice {
+  margin-top: 17px;
+  color: #45554a;
+  font-size: 11px;
+  white-space: nowrap;
+}

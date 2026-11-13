@@ -1,0 +1,105 @@
+import { NextResponse } from "next/server";
+import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
+
+type RequestedItem = {
+  productId: string;
+  quantity: number;
+};
+
+type CreateOrderInput = {
+  confirmed: boolean;
+  customerName: string;
+  email: string;
+  shippingAddress: string;
+  items: RequestedItem[];
+};
+
+function isOrderInput(value: unknown): value is CreateOrderInput {
+  if (!value || typeof value !== "object") return false;
+  const input = value as Record<string, unknown>;
+  return (
+    input.confirmed === true &&
+    typeof input.customerName === "string" &&
+    input.customerName.trim().length >= 2 &&
+    input.customerName.trim().length <= 100 &&
+    typeof input.email === "string" &&
+    input.email.length <= 254 &&
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email) &&
+    typeof input.shippingAddress === "string" &&
+    input.shippingAddress.trim().length >= 8 &&
+    input.shippingAddress.trim().length <= 500 &&
+    Array.isArray(input.items) &&
+    input.items.length > 0 &&
+    input.items.length <= 20 &&
+    input.items.every(
+      (item) =>
+        item !== null &&
+        typeof item === "object" &&
+        typeof item.productId === "string" &&
+        Number.isInteger(item.quantity) &&
+        item.quantity > 0 &&
+        item.quantity <= 10,
+    )
+  );
+}
+
+export async function POST(request: Request) {
+  let input: unknown;
+  try {
+    input = await request.json();
+  } catch {
+    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
+  }
+
+  if (!isOrderInput(input)) {
+    return NextResponse.json(
+      { error: "Confirm the order and provide valid contact, shipping, and item details." },
+      { status: 400 },
+    );
+  }
+
+  try {
+    if (isSupabaseConfigured()) {
+      const [order] = await supabaseRequest<
+        {
+          order_number: string;
+          subtotal: number;
+          shipping_fee: number;
+          total: number;
+          status: string;
+        }[]
+      >("rpc/create_store_order", {
+        method: "POST",
+        body: JSON.stringify({
+          p_customer_name: input.customerName.trim(),
+          p_customer_email: input.email.trim().toLowerCase(),
+          p_shipping_address: input.shippingAddress.trim(),
+          p_items: input.items.map((item) => ({
+            product_id: item.productId,
+            quantity: item.quantity,
+          })),
+        }),
+      });
+
+      if (!order) throw new Error("Order creation returned no order.");
+      return NextResponse.json({
+        orderNumber: order.order_number,
+        subtotal: Number(order.subtotal),
+        total: Number(order.total),
+        status: order.status,
+        source: "supabase",
+      });
+    }
+
+    return NextResponse.json(
+      { error: "Supabase is not configured. Orders cannot be placed without the database." },
+      { status: 500 },
+    );
+  } catch (error) {
+    console.error("Order creation failed.", error);
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Could not place the order." },
+      { status: 400 },
+    );
+  }
+}
