@@ -6,11 +6,10 @@ import {
   type KeyboardEvent,
 } from "react";
 import type { Product } from "@/lib/store";
-import type { AssistantMode, ChatMessage } from "./types";
+import type { ChatMessage } from "./types";
 import { greeting, suggestions } from "./constants";
 
 export function useAssistant() {
-  const [assistantMode, setAssistantMode] = useState<AssistantMode>("demo");
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([greeting]);
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
@@ -63,12 +62,10 @@ export function useAssistant() {
         products?: Product[];
         citations?: { title: string; source: string }[];
         steps?: string[];
-        mode?: AssistantMode;
         error?: string;
       };
 
       if (!response.ok) throw new Error(result.error ?? "The assistant could not respond.");
-      if (result.mode) setAssistantMode(result.mode);
 
       setChatMessages([
         ...nextMessages,
@@ -101,8 +98,6 @@ export function useAssistant() {
   }
 
   return {
-    assistantMode,
-    setAssistantMode,
     chatMessages,
     setChatMessages,
     chatInput,

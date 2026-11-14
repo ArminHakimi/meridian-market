@@ -13,7 +13,6 @@ export type ChatMessage = {
 };
 
 export function AssistantPanel({
-  assistantMode,
   chatEndRef,
   chatError,
   chatInput,
@@ -26,10 +25,8 @@ export function AssistantPanel({
   onKeyDown,
   onPrompt,
   onSubmit,
-  storeStatus,
   suggestions,
 }: {
-  assistantMode: "demo" | "openrouter";
   chatEndRef: RefObject<HTMLDivElement | null>;
   chatError: string;
   chatInput: string;
@@ -42,11 +39,8 @@ export function AssistantPanel({
   onKeyDown: (event: KeyboardEvent<HTMLTextAreaElement>) => void;
   onPrompt: (prompt: string) => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  storeStatus: "demo" | "supabase";
   suggestions: string[];
 }) {
-  const modeClass = assistantMode === "openrouter" ? "modeOpenrouter" : storeStatus === "supabase" ? "modeSupabase" : "modeDemo";
-
   return (
     <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <section className={`${styles.sideDrawer} ${styles.assistantDrawer}`} role="dialog" aria-modal="true" aria-labelledby="assistant-title" id="assistant-chat">
@@ -57,9 +51,6 @@ export function AssistantPanel({
               <strong id="assistant-title">Meridian helper</strong>
               <span><i /> Here for the little things</span>
             </div>
-            <span className={`${styles.modeBadge} ${styles[modeClass]}`}>
-              {assistantMode === "openrouter" ? "OPENROUTER" : "DEMO ASSISTANT"}
-            </span>
             <button className={`${styles.iconButton} ${styles.assistantClose}`} type="button" onClick={onClose} aria-label="Close assistant"><Icon name="close" /></button>
           </div>
           <div className={styles.assistantMessages} aria-live="polite">

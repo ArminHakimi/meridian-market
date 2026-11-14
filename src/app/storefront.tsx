@@ -29,7 +29,6 @@ export default function Storefront() {
 
   const {
     products,
-    storeStatus,
     catalogNotice,
     activeCategory,
     setActiveCategory,
@@ -49,7 +48,6 @@ export default function Storefront() {
   } = cart;
 
   const {
-    assistantMode,
     chatMessages,
     chatInput,
     chatLoading,
@@ -126,7 +124,6 @@ export default function Storefront() {
 
       {assistantOpen ? (
         <AssistantPanel
-          assistantMode={assistantMode}
           chatEndRef={chatEndRef}
           chatError={chatError}
           chatInput={chatInput}
@@ -139,7 +136,6 @@ export default function Storefront() {
           onKeyDown={handleChatKeyDown}
           onPrompt={(prompt) => void submitChat(undefined, prompt)}
           onSubmit={(event) => void submitChat(event)}
-          storeStatus={storeStatus}
           suggestions={suggestions}
         />
       ) : null}
