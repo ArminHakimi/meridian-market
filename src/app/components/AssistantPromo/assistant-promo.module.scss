@@ -1,39 +1,60 @@
-.assistantSection { max-width: 1180px; margin: 0 auto; padding: 0 24px 76px; }
+.assistantSection { max-width: 1320px; margin: 0 auto; padding: 0 clamp(22px, 6vw, 84px) 96px; }
 .assistantPromo {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 20px 24px;
-  border: 1px solid #e6e9e2;
-  border-radius: 5px;
-  background: #f1f3ed;
+  gap: 22px;
+  padding: 28px 32px;
+  border: 1px solid #34463a;
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 100% 0, #63864d35 0, transparent 42%),
+    linear-gradient(120deg, #14221a, #19271e);
+  box-shadow: inset 0 1px #ffffff08, 0 24px 55px #02080524;
 }
 .assistantPromoIcon {
   display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
   place-items: center;
   border-radius: 50%;
-  background: #dfe8de;
-  color: #58715e;
+  background: #2b4030;
+  color: #c1d9a8;
 }
-.eyebrow { color: #7d897f; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
-.assistantPromo h2 { margin: 4px 0; font-family: var(--serif); font-size: 23px; font-weight: 400; letter-spacing: -.04em; }
-.assistantPromo h2 em { color: #748876; font-weight: 400; }
-.assistantPromo p { margin: 0; color: #69756d; font-size: 13px; line-height: 1.7; }
+.eyebrow { color: #a8b6a8; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
+.assistantPromo h2 { margin: 5px 0; font-family: var(--serif); font-size: clamp(24px, 3vw, 32px); font-weight: 400; letter-spacing: -.045em; }
+.assistantPromo h2 em { color: #a8c88f; font-weight: 400; }
+.assistantPromo p { margin: 0; color: #a6b3a7; font-size: 12px; line-height: 1.7; }
 .buttonOutline {
   display: inline-flex;
-  min-height: 43px;
+  min-height: 46px;
   align-items: center;
   justify-content: center;
   gap: 11px;
-  padding: 0 17px;
-  border: 1px solid #d9ddd5;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--green-dark);
-  font-size: 11px;
+  margin-left: auto;
+  padding: 0 18px;
+  border: 1px solid #526851;
+  border-radius: 3px;
+  background: #1b2a20;
+  color: #d5e4ce;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background .18s ease, transform .18s ease;
+}
+.buttonOutline:hover { background: #293d2d; transform: translateY(-1px); }
+
+@media (max-width: 680px) {
+  .assistantSection { padding: 0 20px 64px; }
+  .assistantPromo { flex-wrap: wrap; gap: 14px; padding: 22px; }
+  .assistantPromoIcon { width: 44px; height: 44px; flex-basis: 44px; }
+  .assistantPromo > div:nth-child(2) { flex: 1; min-width: 0; }
+  .assistantPromo h2 { font-size: 24px; }
+  .assistantPromo .buttonOutline { width: 100%; margin: 2px 0 0; }
+}
+
+@media (max-width: 380px) {
+  .assistantSection { padding-right: 16px; padding-left: 16px; }
+  .assistantPromo { padding: 18px; }
 }

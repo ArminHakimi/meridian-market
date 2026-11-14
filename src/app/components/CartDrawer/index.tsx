@@ -1,6 +1,7 @@
 import { Icon } from "../shared";
 import type { CartItem } from "../shared";
 import { formatPrice } from "@/lib/store";
+import { ProductPhoto } from "../ProductPhoto";
 import styles from "./cart-drawer.module.scss";
 
 export function CartDrawer({
@@ -32,7 +33,9 @@ export function CartDrawer({
             <div className={styles.drawerItems}>
               {cartItems.map(({ product, quantity }) => (
                 <div className={styles.cartLine} key={product.id}>
-                  <div className={`${styles.cartArt} ${styles[`art${product.accent.charAt(0).toUpperCase()}${product.accent.slice(1)}`]}`}>{product.emoji}</div>
+                  <div className={`${styles.cartArt} ${styles[`art${product.accent.charAt(0).toUpperCase()}${product.accent.slice(1)}`]}`}>
+                    <ProductPhoto product={product} className={styles.cartPhoto} sizes="68px" />
+                  </div>
                   <div className={styles.cartLineCopy}><strong>{product.name}</strong><span>{formatPrice(product.price)}</span>
                     <div className={styles.quantityControl}>
                       <button aria-label={`Remove one ${product.name}`} onClick={() => onUpdateQuantity(product.id, -1)}><Icon name="minus" size={14} /></button>

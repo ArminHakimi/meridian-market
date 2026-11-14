@@ -1,6 +1,7 @@
 import { type FormEvent, type KeyboardEvent, type RefObject } from "react";
 import { formatAnswer, Icon } from "../shared";
 import type { Product } from "@/lib/store";
+import { ProductPhoto } from "../ProductPhoto";
 import styles from "./assistant-panel.module.scss";
 
 export type ChatMessage = {
@@ -71,7 +72,9 @@ export function AssistantPanel({
                     <div className={styles.chatProductList}>
                       {message.products.map((product) => (
                         <div className={styles.chatProduct} key={product.id}>
-                          <div className={`${styles.chatProductArt} ${styles[`art${product.accent.charAt(0).toUpperCase()}${product.accent.slice(1)}`]}`}>{product.emoji}</div>
+                          <div className={`${styles.chatProductArt} ${styles[`art${product.accent.charAt(0).toUpperCase()}${product.accent.slice(1)}`]}`}>
+                            <ProductPhoto product={product} className={styles.chatProductPhoto} sizes="34px" />
+                          </div>
                           <div className={styles.chatProductInfo}>
                             <strong>{product.name}</strong>
                             <span>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(product.price)} · {product.category}</span>

@@ -1,11 +1,20 @@
 .announcement {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  min-height: 34px;
-  background: #355749;
+  min-height: 36px;
+  padding: 6px 16px;
+  background: #203b2c;
   color: #f5f7ef;
-  font-size: 11px;
+  font-size: 10px;
   letter-spacing: .025em;
+  text-align: center;
+}
+
+@media (max-width: 480px) {
+  .announcement {
+    min-height: 34px;
+    font-size: 9px;
+  }
 }

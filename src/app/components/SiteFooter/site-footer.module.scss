@@ -1,11 +1,15 @@
 .siteFooter {
   display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 28px;
   justify-items: center;
-  gap: 6px;
-  padding: 30px 24px 40px;
-  background: #f4f5f1;
-  color: #6d786f;
-  font-size: 11px;
+  gap: 8px;
+  padding: 28px clamp(22px, 6vw, 84px);
+  border-top: 1px solid #293a30;
+  background: #101b15;
+  color: #a1aea2;
+  font-size: 10px;
 }
 .brandFooter {
   display: inline-flex;
@@ -18,12 +22,12 @@
 }
 .brandMark {
   display: grid;
-  width: 31px;
-  height: 31px;
+  width: 30px;
+  height: 30px;
   place-items: center;
   border-radius: 50%;
-  background: #dce8dd;
-  color: var(--green-dark);
+  background: #a8c88f;
+  color: #1b2c20;
   font-family: var(--serif);
   font-size: 25px;
   font-weight: 400;
@@ -31,4 +35,11 @@
   line-height: 1;
 }
 .brandLight { font-weight: 400; }
-.siteFooter p { margin: 0; }
+.siteFooter p { justify-self: start; margin: 0; color: #a1aea2; }
+.siteFooter > span { color: #86968a; text-align: right; }
+
+@media (max-width: 760px) {
+  .siteFooter { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 26px 18px; }
+  .siteFooter p { justify-self: center; }
+  .siteFooter > span { text-align: center; }
+}

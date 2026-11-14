@@ -1,4 +1,5 @@
 import { Icon } from "../shared";
+import { ProductPhoto } from "../ProductPhoto";
 import styles from "./hero-section.module.scss";
 
 export function HeroSection() {
@@ -17,7 +18,11 @@ export function HeroSection() {
       <div className={styles.heroArt} aria-label="Featured Cloud Nine Headphones">
         <span className={styles.heroSun} />
         <div className={styles.heroProductCard}>
-          <span className={styles.heroProductEmoji}>🎧</span>
+          <ProductPhoto
+            product={{ id: "cloud-nine-headphones", emoji: "🎧" }}
+            className={styles.heroProductPhoto}
+            sizes="(max-width: 640px) 78vw, (max-width: 900px) 85vw, 390px"
+          />
           <div className={styles.heroProductTag}>
             <span>THE LITTLE UPGRADE</span>
             <strong>Cloud Nine Headphones</strong>

@@ -1,5 +1,6 @@
 import { formatPrice, type Product } from "@/lib/store";
 import { Icon } from "../shared";
+import { ProductPhoto } from "../ProductPhoto";
 import styles from "./product-tile.module.scss";
 
 export function ProductTile({
@@ -14,7 +15,7 @@ export function ProductTile({
   return (
     <article className={styles.productCard}>
       <div className={`${styles.productArt} ${styles[`art${product.accent.charAt(0).toUpperCase()}${product.accent.slice(1)}`]}`}>
-        <span className={styles.productArtEmoji} aria-hidden="true">{product.emoji}</span>
+        <ProductPhoto product={product} className={styles.productPhoto} sizes="(max-width: 680px) 50vw, 25vw" />
         {product.compareAtPrice && !compact ? (
           <span className={styles.productBadge}>A little less</span>
         ) : null}

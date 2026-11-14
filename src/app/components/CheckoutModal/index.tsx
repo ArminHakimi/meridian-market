@@ -1,6 +1,7 @@
 import { type FormEvent } from "react";
 import { Icon } from "../shared";
 import type { CartItem } from "../shared";
+import { ProductPhoto } from "../ProductPhoto";
 import { formatPrice } from "@/lib/store";
 import styles from "./checkout-modal.module.scss";
 
@@ -41,7 +42,15 @@ export function CheckoutModal({
         <p className={styles.checkoutIntro}>The assistant can help build your bag, but nothing is ordered until you confirm below.</p>
         <div className={styles.reviewItems}>
           {cartItems.map(({ product, quantity }) => (
-            <div key={product.id}><span>{product.emoji} {product.name} <i>× {quantity}</i></span><strong>{formatPrice(product.price * quantity)}</strong></div>
+            <div key={product.id}>
+              <span className={styles.reviewProduct}>
+                <span className={styles.reviewPhotoFrame}>
+                  <ProductPhoto product={product} className={styles.reviewPhoto} sizes="34px" />
+                </span>
+                <span>{product.name} <i>× {quantity}</i></span>
+              </span>
+              <strong>{formatPrice(product.price * quantity)}</strong>
+            </div>
           ))}
           <div><span>Shipping</span><strong>{shipping ? formatPrice(shipping) : "Free"}</strong></div>
           <div className={styles.reviewTotal}><span>Total</span><strong>{formatPrice(orderTotal)}</strong></div>

@@ -1,20 +1,32 @@
 .trustStrip {
   display: flex;
-  min-height: 52px;
+  min-height: 64px;
   align-items: center;
   justify-content: center;
-  gap: clamp(24px, 6vw, 85px);
-  border-bottom: 1px solid #ebece7;
-  color: #66746a;
+  gap: clamp(22px, 5vw, 74px);
+  border-top: 1px solid #293a30;
+  border-bottom: 1px solid #293a30;
+  background: #111d16;
+  color: #c1cdbf;
 }
 .trustStrip > span {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 10px;
+  white-space: nowrap;
 }
-.trustNote {
-  color: #89928a;
-  font-size: 8px !important;
-  letter-spacing: .1em;
+.trustStrip svg { color: var(--accent); }
+.trustNote { color: #839487; font-size: 8px !important; letter-spacing: .12em; }
+
+@media (max-width: 760px) {
+  .trustStrip { justify-content: flex-start; gap: 25px; padding: 0 22px; overflow-x: auto; }
+  .trustNote { display: none !important; }
+  .trustStrip { scrollbar-width: none; }
+  .trustStrip::-webkit-scrollbar { display: none; }
+}
+
+@media (max-width: 480px) {
+  .trustStrip { min-height: 54px; gap: 22px; padding: 0 16px; }
+  .trustStrip > span { font-size: 9px; }
 }

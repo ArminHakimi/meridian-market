@@ -3,15 +3,17 @@
   inset: 0;
   display: grid;
   place-items: center;
-  background: rgba(17, 22, 18, 0.2);
+  background: rgba(2, 7, 4, .72);
+  backdrop-filter: blur(8px);
   z-index: 30;
 }
 .sideDrawer {
   width: min(92vw, 390px);
   min-height: 100vh;
   padding: 20px 18px 18px;
-  background: #f7f8f4;
-  box-shadow: -10px 0 28px rgba(16, 18, 16, 0.12);
+  border-left: 1px solid #33473a;
+  background: #111d16;
+  box-shadow: -20px 0 60px rgba(0, 0, 0, .45);
 }
 .assistantDrawer {
   position: relative;
@@ -19,13 +21,13 @@
   min-height: 100vh;
   margin-left: auto;
   padding: 0;
-  background: #f5f7f1;
+  background: #132019;
 }
 .assistantPanel {
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: #f9faf6;
+  background: #111d16;
 }
 .assistantHeader {
   display: grid;
@@ -33,7 +35,7 @@
   gap: 12px;
   align-items: center;
   padding: 20px 18px 14px;
-  border-bottom: 1px solid #e7eae3;
+  border-bottom: 1px solid #2d4034;
 }
 .assistantAvatar {
   display: grid;
@@ -41,8 +43,8 @@
   height: 38px;
   place-items: center;
   border-radius: 50%;
-  background: #dfe8de;
-  color: #58715e;
+  background: #2b4030;
+  color: #c1d9a8;
 }
 .assistantTitle { display: flex; flex-direction: column; gap: 3px; }
 .assistantTitle strong { font-size: 16px; }
@@ -50,7 +52,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #7a857d;
+  color: #9baa9d;
   font-size: 10px;
 }
 .assistantTitle i {
@@ -58,7 +60,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #7aa57b;
+  background: #a8c88f;
+  box-shadow: 0 0 10px #a8c88f66;
 }
 .modeBadge {
   padding: 5px 7px;
@@ -67,9 +70,9 @@
   letter-spacing: 0.12em;
   font-weight: 700;
 }
-.modeDemo { background: #edf2eb; color: #3d5a46; }
-.modeOpenrouter { background: #e9eee8; color: #536f5d; }
-.modeSupabase { background: #ebf0f4; color: #496a7b; }
+.modeDemo { background: #263a2b; color: #c5d6b7; }
+.modeOpenrouter { background: #263a2b; color: #c5d6b7; }
+.modeSupabase { background: #26333a; color: #b6d0dc; }
 .iconButton {
   display: grid;
   width: 32px;
@@ -98,20 +101,20 @@
   height: 26px;
   place-items: center;
   border-radius: 50%;
-  background: #dfe8de;
+  background: #2b4030;
 }
 .chatBody { max-width: min(80%, 280px); }
 .chatBubble {
   padding: 11px 12px;
   border-radius: 18px 18px 18px 4px;
-  background: #eef1eb;
-  color: #355648;
+  background: #26372c;
+  color: #d2e0cc;
   line-height: 1.5;
   font-size: 12px;
 }
 .chatRowUser .chatBubble {
   border-radius: 18px 18px 4px 18px;
-  background: #dfe7e0;
+  background: #35503a;
 }
 .chatProductList, .citationList, .runDetails {
   margin-top: 10px;
@@ -121,24 +124,37 @@
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border: 1px solid #e3e7e0;
+  border: 1px solid #35473b;
   border-radius: 12px;
-  background: white;
+  background: #18271e;
 }
 .chatProductArt {
+  position: relative;
   display: grid;
   width: 34px;
   height: 34px;
   place-items: center;
+  overflow: hidden;
   border-radius: 10px;
   font-size: 20px;
 }
-.artLavender { background: #e8e2ee; }
-.artPeach { background: #f0e2d9; }
-.artSand { background: #eee9dc; }
-.artMint { background: #dce9e2; }
-.artRose { background: #eee1df; }
-.artSage { background: #e2e8d9; }
+.chatProductPhoto {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: inherit;
+  object-fit: cover;
+  font-size: 20px;
+}
+.artLavender { background: linear-gradient(145deg, #51486b, #292a35); }
+.artPeach { background: linear-gradient(145deg, #65483a, #342923); }
+.artSand { background: linear-gradient(145deg, #635535, #312d22); }
+.artMint { background: linear-gradient(145deg, #315c49, #1d3129); }
+.artRose { background: linear-gradient(145deg, #65434a, #35252e); }
+.artSage { background: linear-gradient(145deg, #53623b, #293223); }
 .chatProductInfo { flex: 1; display: flex; flex-direction: column; font-size: 11px; }
 .chatProductInfo strong { font-size: 12px; }
 .chatProduct button {
@@ -146,14 +162,15 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: #edf2eb;
+  background: #263a2b;
+  color: #c5d6b7;
   cursor: pointer;
 }
-.citationList { display: flex; flex-direction: column; gap: 4px; color: #66756b; font-size: 10px; }
+.citationList { display: flex; flex-direction: column; gap: 4px; color: #b1beb2; font-size: 10px; }
 .citationList > span:first-child { letter-spacing: .12em; }
-.runDetails { border: 1px solid #e3e7e0; border-radius: 12px; background: white; padding: 10px 12px; }
-.runDetails summary { display: flex; align-items: center; gap: 8px; color: #4d6555; font-size: 11px; }
-.runDetails ol { margin: 10px 0 0 18px; color: #66756b; font-size: 11px; }
+.runDetails { border: 1px solid #35473b; border-radius: 12px; background: #18271e; padding: 10px 12px; }
+.runDetails summary { display: flex; align-items: center; gap: 8px; color: #c3d6b8; font-size: 11px; }
+.runDetails ol { margin: 10px 0 0 18px; color: #aebcaf; font-size: 11px; }
 .typing {
   display: inline-flex;
   align-items: center;
@@ -163,7 +180,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #93a497;
+  background: #a8c88f;
   display: inline-block;
   animation: pulse 1.2s infinite ease-in-out;
 }
@@ -181,31 +198,31 @@
   align-items: center;
   gap: 6px;
   padding: 7px 10px;
-  border: 1px solid #dddeda;
+  border: 1px solid #3b4d40;
   border-radius: 999px;
-  background: white;
-  color: #4d5b50;
+  background: #18271e;
+  color: #c1cebF;
   font-size: 11px;
   cursor: pointer;
 }
 .inlineError {
   margin: 0 18px 10px;
-  color: #a74435;
+  color: #e39b86;
   font-size: 11px;
 }
 .chatComposer {
   display: flex;
   gap: 10px;
   padding: 12px 18px 16px;
-  border-top: 1px solid #e7eae3;
+  border-top: 1px solid #2d4034;
 }
 .chatComposer textarea {
   flex: 1;
   min-height: 42px;
   resize: none;
-  border: 1px solid #dde2d9;
+  border: 1px solid #394d40;
   border-radius: 14px;
-  background: #fff;
+  background: #0e1913;
   padding: 11px 12px;
   color: var(--ink);
 }
@@ -216,8 +233,8 @@
   height: 42px;
   border: 0;
   border-radius: 50%;
-  background: #243d31;
-  color: white;
+  background: #a8c88f;
+  color: #162319;
   cursor: pointer;
 }
 .sendButton:disabled { opacity: .5; cursor: not-allowed; }
@@ -227,6 +244,6 @@
   gap: 7px;
   margin: 0;
   padding: 0 18px 18px;
-  color: #6f7d72;
+  color: #9aa99d;
   font-size: 10px;
 }
