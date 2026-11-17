@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "embed:chunks": "node --env-file=.env.local --import tsx scripts/embed-document-chunks.ts"
   },
   "dependencies": {
     "next": "16.4.6",
@@ -21,6 +22,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "sass": "^1.108.2",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }
