@@ -10,7 +10,7 @@ export function Icon({
   name,
   size = 20,
 }: {
-  name: "bag" | "search" | "sparkle" | "arrow" | "close" | "plus" | "minus" | "send" | "check" | "truck";
+  name: "bag" | "search" | "sparkle" | "arrow" | "close" | "plus" | "minus" | "send" | "check" | "truck" | "account";
   size?: number;
 }) {
   const common = {
@@ -36,6 +36,7 @@ export function Icon({
     send: <><path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" /></>,
     check: <path d="m5 12 4 4L19 6" />,
     truck: <><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="17.5" cy="18" r="1.5" /></>,
+    account: <><circle cx="12" cy="8" r="3.5" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
   };
 
   return <svg {...common}>{paths[name]}</svg>;

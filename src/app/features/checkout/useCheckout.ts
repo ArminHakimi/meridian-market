@@ -72,9 +72,32 @@ export function useCheckout(
     }
   }
 
-  function openCheckout() {
+  async function openCheckout() {
     setOrderError("");
     setCheckoutOpen(true);
+
+    try {
+      const response = await fetch("/api/account/profile", { cache: "no-store" });
+      if (response.status === 401) return;
+
+      const result = (await response.json()) as {
+        email?: string;
+        profile?: { customer_name: string; shipping_address: string } | null;
+        error?: string;
+      };
+      if (!response.ok) throw new Error(result.error ?? "Could not load your saved details.");
+
+      setCustomerEmail((current) => current.trim() ? current : result.email ?? "");
+      const profile = result.profile;
+      if (profile) {
+        setCustomerName((current) => current.trim() ? current : profile.customer_name);
+        setShippingAddress((current) => current.trim() ? current : profile.shipping_address);
+      }
+    } catch (error) {
+      setOrderError(
+        error instanceof Error ? error.message : "Could not load your saved details.",
+      );
+    }
   }
 
   return {

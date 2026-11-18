@@ -17,7 +17,7 @@ export function OrderSuccessModal({
         <div className={styles.successIcon}><Icon name="check" size={28} /></div>
         <span className={styles.eyebrow}>A LITTLE SOMETHING IS ON ITS WAY</span>
         <h2 id="success-title">Order <em>placed.</em></h2>
-        <p>Your order <strong>{order.orderNumber}</strong> is {order.status.toLowerCase()}. We’ve saved it to your session and it’s ready for follow-up.</p>
+        <p>Your order <strong>{order.orderNumber}</strong> is {order.status.toLowerCase()}. If you were signed in at checkout, you can find it in your account.</p>
         <div className={styles.successTotal}><span>Order total</span><strong>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(order.total)}</strong></div>
         <button className={styles.checkoutButton} onClick={onClose}>Keep exploring <Icon name="arrow" size={17} /></button>
       </section>

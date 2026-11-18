@@ -1,4 +1,5 @@
 import { type FormEvent } from "react";
+import Link from "next/link";
 import { Icon } from "../shared";
 import type { CartItem } from "../shared";
 import { ProductPhoto } from "../ProductPhoto";
@@ -40,6 +41,13 @@ export function CheckoutModal({
           <button className={styles.iconButton} onClick={onClose} aria-label="Close checkout"><Icon name="close" /></button>
         </div>
         <p className={styles.checkoutIntro}>The assistant can help build your bag, but nothing is ordered until you confirm below.</p>
+        <p className={styles.accountPrompt}>
+          Want to save this order to your account?{" "}
+          <Link href="/account" target="_blank" rel="noopener noreferrer">
+            Sign in or create an account
+          </Link>{" "}
+          in a new tab to keep checkout open.
+        </p>
         <div className={styles.reviewItems}>
           {cartItems.map(({ product, quantity }) => (
             <div key={product.id}>
@@ -62,7 +70,7 @@ export function CheckoutModal({
           <label className={styles.confirmCheck}><input type="checkbox" name="confirm-order" required /><span>I’ve reviewed the items, delivery details, and total. Place this order.</span></label>
           {orderError ? <p className={styles.inlineError} role="alert">{orderError}</p> : null}
           <button className={styles.checkoutButton} type="submit">Confirm & place order <Icon name="arrow" size={17} /></button>
-          <span className={styles.checkoutNote}>Demo checkout only—no payment is collected.</span>
+          <span className={styles.checkoutNote}>Demo checkout only—no payment is collected. Orders are linked to your account when you use its email.</span>
         </form>
       </section>
     </div>

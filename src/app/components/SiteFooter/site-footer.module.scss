@@ -1,6 +1,6 @@
 .siteFooter {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr auto auto;
   align-items: center;
   column-gap: 28px;
   justify-items: center;
@@ -37,9 +37,13 @@
 .brandLight { font-weight: 400; }
 .siteFooter p { justify-self: start; margin: 0; color: #a1aea2; }
 .siteFooter > span { color: #86968a; text-align: right; }
+.footerLinks { display: flex; gap: 14px; }
+.footerLinks a { color: #a1aea2; }
+.footerLinks a:hover { color: #d7b575; }
 
 @media (max-width: 760px) {
   .siteFooter { grid-template-columns: 1fr; justify-items: center; gap: 8px; padding: 26px 18px; }
   .siteFooter p { justify-self: center; }
   .siteFooter > span { text-align: center; }
+  .footerLinks { justify-content: center; }
 }

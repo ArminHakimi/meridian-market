@@ -9,6 +9,12 @@
 }
 .checkoutModal {
   width: min(92vw, 520px);
+  box-sizing: border-box;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid #394c3e;
   border-radius: 8px;
   background: #142119;
@@ -39,6 +45,8 @@
   cursor: pointer;
 }
 .checkoutIntro { margin: 12px 0 18px; color: #a9b7aa; font-size: 12px; }
+.accountPrompt { margin: -8px 0 14px; color: #a9b7aa; font-size: 11px; }
+.accountPrompt a { color: #c4d7b0; text-decoration: underline; text-underline-offset: 3px; }
 .reviewItems {
   display: flex;
   flex-direction: column;

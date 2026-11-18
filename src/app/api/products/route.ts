@@ -1,3 +1,4 @@
+import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import type { Product } from "@/lib/store";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
@@ -16,6 +17,7 @@ type DatabaseProduct = {
 };
 
 export async function GET() {
+  await cookies();
   try {
     if (!isSupabaseConfigured()) {
       return NextResponse.json(

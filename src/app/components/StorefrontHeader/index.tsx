@@ -1,4 +1,5 @@
 import { Icon } from "../shared";
+import Link from "next/link";
 import styles from "./storefront-header.module.scss";
 
 export function StorefrontHeader({
@@ -30,6 +31,10 @@ export function StorefrontHeader({
         <button className={styles.iconButton} aria-label="Search products" onClick={onFocusSearch}>
           <Icon name="search" />
         </button>
+        <Link className={styles.accountButton} href="/account" aria-label="Customer account">
+          <Icon name="account" size={18} />
+          <span>Account</span>
+        </Link>
         <button className={styles.assistantTrigger} type="button" onClick={onOpenAssistant} aria-label="Ask Meridian">
           <Icon name="sparkle" size={17} />
           <span>Ask Meridian</span>

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getCustomerIdentity } from "@/lib/server/customer-auth";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
 
 type RequestedItem = {
@@ -60,6 +61,24 @@ export async function POST(request: Request) {
 
   try {
     if (isSupabaseConfigured()) {
+      const normalizedEmail = input.email.trim().toLowerCase();
+      const signedInCustomer = await getCustomerIdentity();
+      const customer =
+        signedInCustomer?.email === normalizedEmail ? signedInCustomer : null;
+
+      const orderFunction = customer
+        ? "rpc/create_store_order_for_customer"
+        : "rpc/create_store_order";
+      const orderArguments = {
+        ...(customer ? { p_customer_id: customer.id } : {}),
+        p_customer_name: input.customerName.trim(),
+        p_customer_email: normalizedEmail,
+        p_shipping_address: input.shippingAddress.trim(),
+        p_items: input.items.map((item) => ({
+          product_id: item.productId,
+          quantity: item.quantity,
+        })),
+      };
       const [order] = await supabaseRequest<
         {
           order_number: string;
@@ -68,17 +87,9 @@ export async function POST(request: Request) {
           total: number;
           status: string;
         }[]
-      >("rpc/create_store_order", {
+      >(orderFunction, {
         method: "POST",
-        body: JSON.stringify({
-          p_customer_name: input.customerName.trim(),
-          p_customer_email: input.email.trim().toLowerCase(),
-          p_shipping_address: input.shippingAddress.trim(),
-          p_items: input.items.map((item) => ({
-            product_id: item.productId,
-            quantity: item.quantity,
-          })),
-        }),
+        body: JSON.stringify(orderArguments),
       });
 
       if (!order) throw new Error("Order creation returned no order.");

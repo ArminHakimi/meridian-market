@@ -12,7 +12,9 @@ A small, realistic e-commerce learning project: customers can browse a sample ca
   - `get_order_status` requires both the order number and checkout email.
 - Supabase REST integration for the live catalog, vector retrieval, order lookup, and confirmed order creation.
 - A Supabase migration with sample products, RAG documents/chunks, row-level security, and a stock-checked order RPC.
-- No payment provider is connected. This learning version still has no real customer authentication or payment processing.
+- A LangGraph return-request workflow that validates an order, pauses for staff approval, and resumes to record the decision using a PostgreSQL checkpointer.
+- Customer email-magic-link sign-in and account-linked order history.
+- No payment provider is connected; checkout is still a learning demo with no payment processing.
 
 ## Run locally
 
@@ -28,11 +30,15 @@ Open [http://localhost:3000](http://localhost:3000). The storefront expects Supa
 ## Connect Supabase
 
 1. Create a Supabase project.
-2. Run [`supabase/migrations/202611110001_initial_store.sql`](./supabase/migrations/202611110001_initial_store.sql) in the Supabase SQL Editor.
-3. Copy `.env.example` to `.env.local` and set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`.
-4. Restart the development server.
+2. Run [`supabase/migrations/202611110001_initial_store.sql`](./supabase/migrations/202611110001_initial_store.sql), [`supabase/migrations/202611170001_return_approvals.sql`](./supabase/migrations/202611170001_return_approvals.sql), [`supabase/migrations/202611180001_customer_accounts.sql`](./supabase/migrations/202611180001_customer_accounts.sql), and [`supabase/migrations/202611180002_customer_profiles.sql`](./supabase/migrations/202611180002_customer_profiles.sql) in the Supabase SQL Editor.
+3. Copy `.env.example` to `.env.local` and set the Supabase URL, service-role key, publishable key, and `SUPABASE_STAFF_EMAILS`.
+4. Set `LANGGRAPH_DATABASE_URL` to the Supabase PostgreSQL connection string. LangGraph creates its checkpoint tables in the private `langgraph_checkpoints` schema on first use, so this connection must be able to create tables.
+5. In Supabase Auth, enable email sign-in and customer sign-ups, provision staff users, and add `http://localhost:3000/auth/callback` plus your production callback URL to the allowed redirect URLs.
+6. Restart the development server.
 
-The service-role key is used only by server route handlers. Do not add a `NEXT_PUBLIC_` prefix, expose it to browser code, or commit `.env.local`. The storefront still has no customer authentication; do not deploy it with real customer data or real purchases until authentication and authorization are implemented.
+The service-role key is used only by server route handlers. Do not add a `NEXT_PUBLIC_` prefix, expose it to browser code, or commit `.env.local`. Customer accounts and staff review use the publishable key and server-verified Supabase Auth sessions. This demo still has no payment processing.
+
+The customer account page at `/account` uses email magic links and lets customers save their name and delivery address for checkout, view orders placed with their verified email, and claim matching guest orders. Guest checkout remains available; orders placed while signed in are linked to the account. The staff review portal is at `/staff/returns`; only emails listed in `SUPABASE_STAFF_EMAILS` can review requests, and staff users must be provisioned in Supabase Auth. The publishable key is safe for browser use; never use the service-role key for sign-in. Enable customer sign-ups, configure a production email provider, and use a production callback URL before deployment.
 
 ## Connect OpenRouter
 
@@ -44,9 +50,15 @@ For vector RAG, set `OPENROUTER_EMBEDDING_MODEL` to an embedding model available
 
 The model endpoint and tool loop run server-side. The model can search, retrieve, and read order status, but it has no order-creation tool. Only the explicit, confirmed checkout form can create an order.
 
+## Return approval workflow
+
+Customers can submit a request at `/returns` with their order number, checkout email, and reason. A LangGraph workflow verifies the order details, saves a pending request, pauses at a human-review interrupt, and resumes when an authenticated staff member approves or rejects it. Workflow state is persisted in PostgreSQL so it survives server restarts.
+
+The app's order schema does not record an actual delivery date and no payment or returns provider is connected. Staff must verify policy eligibility themselves; approving a request only records the decision and does not create a shipping label or issue a refund. The migration limits each order to one pending request at a time.
+
 ## Deploy to Vercel
 
-Import the project folder into Git, connect the repository to Vercel, add the same environment variables in the Vercel project settings, and deploy. Apply the Supabase migration before enabling Supabase variables. Do not add secrets to Git. In this learning version, orders have no real payment processing and there is no user authentication; add both before handling real customers.
+Import the project folder into Git, connect the repository to Vercel, add the environment variables in the Vercel project settings, and deploy with the Node.js runtime. Apply all Supabase migrations, configure Supabase Auth redirect URLs and email delivery, and use a PostgreSQL connection string compatible with your deployment. Do not add secrets to Git. This learning version has no payment processing; add it before handling real purchases.
 
 ## Checks
 
