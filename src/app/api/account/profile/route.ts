@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { getCustomerIdentity } from "@/lib/server/customer-auth";
+import { readJsonBody } from "@/lib/server/http";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
 
 type CustomerProfile = {
@@ -59,12 +60,9 @@ export async function PUT(request: Request) {
       return NextResponse.json({ error: "Supabase is not configured." }, { status: 503 });
     }
 
-    let input: unknown;
-    try {
-      input = await request.json();
-    } catch {
-      return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-    }
+    const parsedBody = await readJsonBody(request);
+    if (!parsedBody.ok) return parsedBody.response;
+    const input = parsedBody.body;
 
     if (!isCustomerProfile(input)) {
       return NextResponse.json(

@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "eval": "node --env-file=.env.local --import tsx scripts/evals/run.ts",
     "embed:chunks": "node --env-file=.env.local --import tsx scripts/embed-document-chunks.ts"
   },
   "dependencies": {

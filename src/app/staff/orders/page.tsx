@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { formatPrice } from "@/lib/store";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import styles from "../../returns/return-portal.module.scss";
 
@@ -43,13 +44,6 @@ function toDraft(order: StaffOrder): OrderDraft {
     trackingNumber: order.tracking_number ?? "",
     estimatedDelivery: order.estimated_delivery ?? "",
   };
-}
-
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: "USD",
-  }).format(Number(value));
 }
 
 export default function StaffOrdersPage() {
@@ -283,12 +277,12 @@ export default function StaffOrdersPage() {
                   <ul className={styles.items}>
                     {order.order_items.map((item, index) => (
                       <li key={`${item.product_name}-${index}`}>
-                        {item.product_name} · {item.quantity} × {formatCurrency(item.unit_price)}
+                        {item.product_name} · {item.quantity} × {formatPrice(item.unit_price, 2)}
                       </li>
                     ))}
                   </ul>
                   <strong>
-                    Total: {formatCurrency(Number(order.subtotal) + Number(order.shipping_fee))}
+                    Total: {formatPrice(Number(order.subtotal) + Number(order.shipping_fee), 2)}
                   </strong>
                 </div>
               </div>

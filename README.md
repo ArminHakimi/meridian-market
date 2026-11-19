@@ -66,3 +66,30 @@ Import the project folder into Git, connect the repository to Vercel, add the en
 npm run lint
 npm run build
 ```
+
+## Agent evaluations
+
+The eval runner is adapter-based so additional agents can be added without
+changing the runner. The Meridian assistant is currently the only LLM agent;
+the return-approval LangGraph is a human-review workflow, not an LLM agent.
+
+Start the app with its Supabase and OpenRouter settings, then run the assistant
+evals in another terminal:
+
+```bash
+npm run dev
+npm run eval -- --agent assistant
+```
+
+The default run checks tool usage, returned products and citations, and whether
+the assistant asks for both order details before looking up an order. It also
+uses an OpenRouter model as a judge for helpfulness, instruction-following, and
+grounding. The judge model defaults to `OPENROUTER_EVAL_MODEL`, then
+`OPENROUTER_MODEL`, then `openrouter/free`; judge calls use the configured
+`OPENROUTER_API_KEY` and incur additional model usage. Eval prompts and
+responses are sent to OpenRouter for judging.
+
+Use `npm run eval -- --agent assistant --deterministic-only` to skip judge calls,
+or set `EVAL_ASSISTANT_URL` if the app is running at a different URL. Add a new
+adapter under `scripts/evals/agents/` and its cases under
+`scripts/evals/cases/` to evaluate another agent.

@@ -1,4 +1,5 @@
 import "server-only";
+import { normalizeEmail, normalizeOrderNumber } from "./validation";
 
 import {
   Command,
@@ -64,8 +65,8 @@ async function createGraph() {
         method: "POST",
         body: JSON.stringify({
           p_request_id: state.requestId,
-          p_order_number: state.orderNumber.trim().toUpperCase(),
-          p_customer_email: state.email.trim().toLowerCase(),
+          p_order_number: normalizeOrderNumber(state.orderNumber),
+          p_customer_email: normalizeEmail(state.email),
           p_reason: state.reason.trim(),
         }),
       });

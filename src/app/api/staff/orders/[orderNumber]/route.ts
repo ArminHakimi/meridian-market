@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getStaffEmail } from "@/lib/server/staff-auth";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
+import { readJsonBody } from "@/lib/server/http";
 
 const OrderUpdate = z.object({
   status: z.string().trim().min(1).max(40),
@@ -34,12 +35,9 @@ export async function PATCH(
       return NextResponse.json({ error: "Order was not found." }, { status: 404 });
     }
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-    }
+    const jsonResult = await readJsonBody(request);
+    if (!jsonResult.ok) return jsonResult.response;
+    const body = jsonResult.body;
 
     const parsedBody = OrderUpdate.safeParse(body);
     if (!parsedBody.success) {

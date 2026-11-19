@@ -2,10 +2,11 @@ import "server-only";
 
 import { AuthSessionMissingError } from "@supabase/supabase-js";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { normalizeEmail } from "./validation";
 
 export async function getStaffEmail() {
   const allowedEmails = process.env.SUPABASE_STAFF_EMAILS?.split(",")
-    .map((email) => email.trim().toLowerCase())
+    .map(normalizeEmail)
     .filter(Boolean);
 
   if (!allowedEmails?.length) {

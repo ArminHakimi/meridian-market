@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCustomerIdentity } from "@/lib/server/customer-auth";
+import { readJsonBody } from "@/lib/server/http";
+import { normalizeEmail } from "@/lib/server/validation";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
 
 type RequestedItem = {
@@ -45,12 +47,9 @@ function isOrderInput(value: unknown): value is CreateOrderInput {
 }
 
 export async function POST(request: Request) {
-  let input: unknown;
-  try {
-    input = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-  }
+  const parsedBody = await readJsonBody(request);
+  if (!parsedBody.ok) return parsedBody.response;
+  const input = parsedBody.body;
 
   if (!isOrderInput(input)) {
     return NextResponse.json(
@@ -61,7 +60,7 @@ export async function POST(request: Request) {
 
   try {
     if (isSupabaseConfigured()) {
-      const normalizedEmail = input.email.trim().toLowerCase();
+      const normalizedEmail = normalizeEmail(input.email);
       const signedInCustomer = await getCustomerIdentity();
       const customer =
         signedInCustomer?.email === normalizedEmail ? signedInCustomer : null;

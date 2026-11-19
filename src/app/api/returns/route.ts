@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { submitReturnRequest } from "@/lib/server/returns-graph";
 import { isSupabaseConfigured } from "@/lib/server/supabase";
+import { readJsonBody } from "@/lib/server/http";
 
 function isReturnRequest(value: unknown): value is {
   orderNumber: string;
@@ -23,12 +24,9 @@ function isReturnRequest(value: unknown): value is {
 }
 
 export async function POST(request: Request) {
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-  }
+  const parsedBody = await readJsonBody(request);
+  if (!parsedBody.ok) return parsedBody.response;
+  const body = parsedBody.body;
 
   if (!isReturnRequest(body)) {
     return NextResponse.json(

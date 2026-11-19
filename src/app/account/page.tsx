@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { formatPrice } from "@/lib/store";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import styles from "../returns/return-portal.module.scss";
 
@@ -286,12 +287,7 @@ export default function AccountPage() {
                       Estimated delivery: {new Date(`${order.estimated_delivery}T00:00:00`).toLocaleDateString()}
                     </p>
                   ) : null}
-                  <strong>
-                    {new Intl.NumberFormat("en-US", {
-                      style: "currency",
-                      currency: "USD",
-                    }).format(Number(order.subtotal) + Number(order.shipping_fee))}
-                  </strong>
+                  <strong>{formatPrice(Number(order.subtotal) + Number(order.shipping_fee), 2)}</strong>
                 </article>
               ))}
             </div>

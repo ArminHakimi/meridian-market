@@ -17,10 +17,10 @@ export type KnowledgeChunk = {
   content: string;
 };
 
-export function formatPrice(price: number) {
+export function formatPrice(price: number, maximumFractionDigits = 0) {
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
-    maximumFractionDigits: 0,
+    maximumFractionDigits,
   }).format(price);
 }

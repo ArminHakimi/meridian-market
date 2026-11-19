@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { formatPrice } from "@/lib/store";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import styles from "../../returns/return-portal.module.scss";
 
@@ -149,10 +150,7 @@ export default function StaffReturnsPage() {
               {request.items.map((item, index) => (
                 <li key={`${item.productName}-${index}`}>
                   {item.productName} · {item.quantity} ×{" "}
-                  {new Intl.NumberFormat("en-US", {
-                    style: "currency",
-                    currency: "USD",
-                  }).format(item.unitPrice)}
+                  {formatPrice(item.unitPrice, 2)}
                 </li>
               ))}
             </ul>

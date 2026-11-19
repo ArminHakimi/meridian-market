@@ -1,6 +1,6 @@
 import { type FormEvent, type KeyboardEvent, type RefObject } from "react";
 import { formatAnswer, Icon } from "../shared";
-import type { Product } from "@/lib/store";
+import { formatPrice, type Product } from "@/lib/store";
 import { ProductPhoto } from "../ProductPhoto";
 import styles from "./assistant-panel.module.scss";
 
@@ -68,7 +68,7 @@ export function AssistantPanel({
                           </div>
                           <div className={styles.chatProductInfo}>
                             <strong>{product.name}</strong>
-                            <span>{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(product.price)} · {product.category}</span>
+                            <span>{formatPrice(product.price)} · {product.category}</span>
                           </div>
                           <button aria-label={`Add ${product.name} to bag`} onClick={() => onAddToCart(product)}><Icon name="plus" size={16} /></button>
                         </div>

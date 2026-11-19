@@ -3,6 +3,7 @@ import { z } from "zod";
 import { getStaffEmail } from "@/lib/server/staff-auth";
 import { resolveReturnRequest } from "@/lib/server/returns-graph";
 import { isSupabaseConfigured, supabaseRequest } from "@/lib/server/supabase";
+import { readJsonBody } from "@/lib/server/http";
 
 const DecisionInput = z.object({
   decision: z.enum(["approved", "rejected"]),
@@ -32,12 +33,9 @@ export async function PATCH(
       return NextResponse.json({ error: "Return request was not found." }, { status: 404 });
     }
 
-    let body: unknown;
-    try {
-      body = await request.json();
-    } catch {
-      return NextResponse.json({ error: "Request body must be valid JSON." }, { status: 400 });
-    }
+    const jsonResult = await readJsonBody(request);
+    if (!jsonResult.ok) return jsonResult.response;
+    const body = jsonResult.body;
     const parsedBody = DecisionInput.safeParse(body);
     if (!parsedBody.success) {
       return NextResponse.json(
