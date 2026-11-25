@@ -50,6 +50,25 @@ For vector RAG, set `OPENROUTER_EMBEDDING_MODEL` to an embedding model available
 
 The model endpoint and tool loop run server-side. The model can search, retrieve, and read order status, but it has no order-creation tool. Only the explicit, confirmed checkout form can create an order.
 
+## LangSmith observability
+
+LangSmith tracing is optional and disabled by default. Create a free LangSmith
+account and API key, then set `LANGSMITH_TRACING=true` and `LANGSMITH_API_KEY`
+in `.env.local`. The example project destination is `LANGSMITH_PROJECT`; if
+your workspace uses agents and environments, configure
+`LANGSMITH_AGENT_ID` and `LANGSMITH_AGENT_ENVIRONMENT` instead, and remove
+`LANGSMITH_PROJECT`. Set `LANGSMITH_ENDPOINT` too if your account uses a
+non-default region. Restart the app after changing environment variables.
+
+The assistant's overall request, tool executions, OpenRouter chat calls, and
+embedding calls are traced. Emails and Meridian order numbers are redacted
+before traces are sent. Conversation and retrieved store content may still be
+included in traces, so do not enable tracing for data you are not allowed to
+send to LangSmith. `LANGSMITH_TRACING_BACKGROUND=false` makes traced functions
+wait for trace submission, which is more reliable for serverless deployments
+but can add response latency. Review your LangSmith workspace's current free
+plan usage and retention limits in its dashboard.
+
 ## Return approval workflow
 
 Customers can submit a request at `/returns` with their order number, checkout email, and reason. A LangGraph workflow verifies the order details, saves a pending request, pauses at a human-review interrupt, and resumes when an authenticated staff member approves or rejects it. Workflow state is persisted in PostgreSQL so it survives server restarts.

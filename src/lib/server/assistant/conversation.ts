@@ -7,8 +7,25 @@ import type {
 } from "./types";
 import { getOpenRouterClient, model, toolDefinitions } from "./openrouter";
 import { executeTool } from "./tools";
+import { langSmithClient } from "./observability";
+import { traceable } from "langsmith/traceable";
 
-export async function askOpenRouter(
+const traceAssistantTool = traceable(
+  async ({
+    name,
+    args,
+  }: {
+    name: string;
+    args: Record<string, unknown>;
+  }) => executeTool(name, args),
+  {
+    name: "Assistant tool",
+    run_type: "tool",
+    client: langSmithClient,
+  },
+);
+
+async function runAssistant(
   messages: ChatMessage[],
 ): Promise<AssistantResult> {
   const client = getOpenRouterClient();
@@ -56,7 +73,10 @@ export async function askOpenRouter(
       } catch {
         throw new Error(`The assistant returned invalid arguments for ${call.function.name}.`);
       }
-      const toolResult = await executeTool(call.function.name, args);
+      const toolResult = await traceAssistantTool({
+        name: call.function.name,
+        args,
+      });
       steps.push(
         call.function.name === "search_products"
           ? "Searched the product catalog"
@@ -90,3 +110,9 @@ export async function askOpenRouter(
 
   throw new Error("The assistant reached its tool-call limit. Please narrow your request.");
 }
+
+export const askOpenRouter = traceable(runAssistant, {
+  name: "Meridian assistant",
+  run_type: "chain",
+  client: langSmithClient,
+});

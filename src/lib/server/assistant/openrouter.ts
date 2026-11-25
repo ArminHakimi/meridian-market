@@ -1,5 +1,7 @@
 import OpenAI from "openai";
+import { wrapOpenAI } from "langsmith/wrappers/openai";
 import { isSupabaseConfigured } from "@/lib/server/supabase";
+import { langSmithClient } from "./observability";
 
 const endpoint = "https://openrouter.ai/api/v1";
 
@@ -7,11 +9,17 @@ export const model = process.env.OPENROUTER_MODEL || "openrouter/free";
 const apiKey = process.env.OPENROUTER_API_KEY;
 
 export const openRouterClient = apiKey
-  ? new OpenAI({
-      baseURL: endpoint,
-      apiKey,
-      defaultHeaders: { "X-OpenRouter-Title": "Meridian Market" },
-    })
+  ? wrapOpenAI(
+      new OpenAI({
+        baseURL: endpoint,
+        apiKey,
+        defaultHeaders: { "X-OpenRouter-Title": "Meridian Market" },
+      }),
+      {
+        client: langSmithClient,
+        metadata: { provider: "openrouter", agent: "meridian-assistant" },
+      },
+    )
   : undefined;
 
 export function getOpenRouterClient() {
