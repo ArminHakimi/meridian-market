@@ -1,5 +1,5 @@
 import { useState, type Dispatch, type FormEvent, type SetStateAction } from "react";
-import type { CartLine, SavedOrder } from "@/app/features/cart";
+import type { CartLine, SavedOrder } from "@/features/cart";
 
 export function useCheckout(
   cart: CartLine[],
@@ -25,7 +25,7 @@ export function useCheckout(
     }
 
     try {
-      const response = await fetch("/api/orders", {
+      const response = await fetch("/api/gateway/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -77,7 +77,7 @@ export function useCheckout(
     setCheckoutOpen(true);
 
     try {
-      const response = await fetch("/api/account/profile", { cache: "no-store" });
+      const response = await fetch("/api/gateway/account/profile", { cache: "no-store" });
       if (response.status === 401) return;
 
       const result = (await response.json()) as {

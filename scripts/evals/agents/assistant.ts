@@ -12,7 +12,7 @@ export const assistantAgent: EvalAgent = {
     }
 
     const response = await fetch(
-      process.env.EVAL_ASSISTANT_URL ?? "http://localhost:3000/api/assistant",
+      process.env.EVAL_ASSISTANT_URL ?? "http://localhost:3000/api/gateway/assistant",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },

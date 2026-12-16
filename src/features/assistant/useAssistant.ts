@@ -46,7 +46,7 @@ export function useAssistant() {
     setChatLoading(true);
 
     try {
-      const response = await fetch("/api/assistant", {
+      const response = await fetch("/api/gateway/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

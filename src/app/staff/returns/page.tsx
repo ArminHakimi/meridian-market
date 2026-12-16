@@ -28,7 +28,7 @@ export default function StaffReturnsPage() {
 
   useEffect(() => {
     let active = true;
-    fetch("/api/staff/returns", { cache: "no-store" })
+    fetch("/api/gateway/staff/returns", { cache: "no-store" })
       .then(async (response) => {
         const result = (await response.json()) as {
           requests?: ReturnRequest[];
@@ -66,7 +66,7 @@ export default function StaffReturnsPage() {
     setBusyId(id);
     setError("");
     try {
-      const response = await fetch(`/api/staff/returns/${encodeURIComponent(id)}`, {
+      const response = await fetch(`/api/gateway/staff/returns/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ decision, note: notes[id] ?? "" }),

@@ -3,22 +3,22 @@
 import { useState } from "react";
 import type { Product } from "@/lib/store";
 
-import { AnnouncementBar } from "./components/AnnouncementBar";
-import { AssistantPanel } from "./components/AssistantPanel";
-import { AssistantPromo } from "./components/AssistantPromo";
-import { CartDrawer } from "./components/CartDrawer";
-import { CatalogSection } from "./components/CatalogSection";
-import { CheckoutModal } from "./components/CheckoutModal";
-import { HeroSection } from "./components/HeroSection";
-import { OrderSuccessModal } from "./components/OrderSuccessModal";
-import { SiteFooter } from "./components/SiteFooter";
-import { StorefrontHeader } from "./components/StorefrontHeader";
-import { TrustStrip } from "./components/TrustStrip";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { AssistantPanel } from "@/components/AssistantPanel";
+import { AssistantPromo } from "@/components/AssistantPromo";
+import { CartDrawer } from "@/components/CartDrawer";
+import { CatalogSection } from "@/components/CatalogSection";
+import { CheckoutModal } from "@/components/CheckoutModal";
+import { HeroSection } from "@/components/HeroSection";
+import { OrderSuccessModal } from "@/components/OrderSuccessModal";
+import { SiteFooter } from "@/components/SiteFooter";
+import { StorefrontHeader } from "@/components/StorefrontHeader";
+import { TrustStrip } from "@/components/TrustStrip";
 
-import { useAssistant } from "./features/assistant";
-import { useCart } from "./features/cart";
-import { categories, useCatalog } from "./features/catalog";
-import { useCheckout } from "./features/checkout";
+import { useAssistant } from "@/features/assistant";
+import { useCart } from "@/features/cart";
+import { categories, useCatalog } from "@/features/catalog";
+import { useCheckout } from "@/features/checkout";
 
 export default function Storefront() {
   const catalog = useCatalog();

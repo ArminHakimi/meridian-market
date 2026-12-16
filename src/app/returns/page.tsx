@@ -20,7 +20,7 @@ export default function ReturnsPage() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/returns", {
+      const response = await fetch("/api/gateway/returns", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -35,10 +35,34 @@ Open [http://localhost:3000](http://localhost:3000). The storefront expects Supa
 4. Set `LANGGRAPH_DATABASE_URL` to the Supabase PostgreSQL connection string. LangGraph creates its checkpoint tables in the private `langgraph_checkpoints` schema on first use, so this connection must be able to create tables.
 5. In Supabase Auth, enable email sign-in and customer sign-ups, provision staff users, and add `http://localhost:3000/auth/callback` plus your production callback URL to the allowed redirect URLs.
 6. Restart the development server.
+7. Create an Upstash Redis database and set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in `.env.local`. These are required for API gateway rate limiting.
 
-The service-role key is used only by server route handlers. Do not add a `NEXT_PUBLIC_` prefix, expose it to browser code, or commit `.env.local`. Customer accounts and staff review use the publishable key and server-verified Supabase Auth sessions. This demo still has no payment processing.
+The service-role key is used only by server route handlers. Do not add a `NEXT_PUBLIC_` prefix, expose it to browser code, or commit `.env.local`. In production, customer accounts and staff review use the publishable key and server-verified Supabase Auth sessions. This demo still has no payment processing.
 
 The customer account page at `/account` uses email magic links and lets customers save their name and delivery address for checkout, view orders placed with their verified email, and claim matching guest orders. Guest checkout remains available; orders placed while signed in are linked to the account. The staff review portal is at `/staff/returns`; only emails listed in `SUPABASE_STAFF_EMAILS` can review requests, and staff users must be provisioned in Supabase Auth. The publishable key is safe for browser use; never use the service-role key for sign-in. Enable customer sign-ups, configure a production email provider, and use a production callback URL before deployment.
+
+## API gateway
+
+The API is exposed through one Next.js App Router catch-all handler at
+`/api/gateway/{existing API path}`. For example, use
+`/api/gateway/products`, `/api/gateway/orders`, and
+`/api/gateway/staff/orders`. The former direct `/api/*` endpoints are no longer
+available. Customer and staff routes verify Supabase session claims; staff
+access is additionally restricted by `SUPABASE_STAFF_EMAILS`.
+
+The gateway uses Upstash Redis fixed-window limits per minute: 60 requests for
+public catalog reads, 10 for order and return submissions, 30 for customer
+account routes, 60 for staff routes, and 5 for assistant requests. Customer and
+staff limits are keyed by their verified identity; public limits use the client
+IP. If Upstash is missing or unavailable, the gateway returns an error rather
+than silently accepting unmetered traffic.
+
+When running `npm run dev`, the customer and staff APIs use fixed local test
+identities and skip Supabase session checks; the Proxy also skips session
+refresh. This bypass is limited to `NODE_ENV=development`. Production continues
+to verify Supabase claims and enforce the staff allowlist. Do not expose or
+deploy a development server. Upstash rate limiting remains enabled in
+development.
 
 ## Connect OpenRouter
 

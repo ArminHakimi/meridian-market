@@ -44,22 +44,28 @@ export default function AccountPage() {
 
     async function loadAccount() {
       try {
-        // const supabase = createSupabaseBrowserClient();
-        // const { data, error: userError } = await supabase.auth.getSession();
-        // if (userError) throw userError;
-        // if (!data.session?.user.email) {
-        //   if (active) setState("signed-out");
-        //   return;
-        // }
+        let customerEmail: string | undefined;
+        if (process.env.NODE_ENV === "development") {
+          customerEmail = "armin.hakimi006@gmail.com";
+        } else {
+          const supabase = createSupabaseBrowserClient();
+          const { data, error: userError } = await supabase.auth.getSession();
+          if (userError) throw userError;
+          customerEmail = data.session?.user.email;
+        }
+
+        if (!customerEmail) {
+          if (active) setState("signed-out");
+          return;
+        }
 
         if (active) {
-          // setEmail(data.session.user.email);
-          setEmail("armin.hakimi006@gmail.com");
+          setEmail(customerEmail);
           setLoadingOrders(true);
         }
         const [ordersResponse, profileResponse] = await Promise.all([
-          fetch("/api/account/orders", { cache: "no-store" }),
-          fetch("/api/account/profile", { cache: "no-store" }),
+          fetch("/api/gateway/account/orders", { cache: "no-store" }),
+          fetch("/api/gateway/account/profile", { cache: "no-store" }),
         ]);
         const [ordersResult, profileResult] = (await Promise.all([
           ordersResponse.json(),
@@ -106,7 +112,7 @@ export default function AccountPage() {
     setSavingProfile(true);
 
     try {
-      const response = await fetch("/api/account/profile", {
+      const response = await fetch("/api/gateway/account/profile", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(profile),

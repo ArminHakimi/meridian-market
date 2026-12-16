@@ -12,7 +12,7 @@ let catalogRequest: Promise<CatalogResponse> | null = null;
 
 function loadCatalog() {
   if (!catalogRequest) {
-    catalogRequest = fetch("/api/products")
+    catalogRequest = fetch("/api/gateway/products")
       .then(async (response) => {
         const result = (await response.json()) as CatalogResponse;
         if (!response.ok) throw new Error(result.error ?? "Could not load products.");

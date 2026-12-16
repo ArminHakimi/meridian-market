@@ -62,7 +62,7 @@ export default function StaffOrdersPage() {
     let active = true;
     const request =
       orderRequest.current ??
-      (orderRequest.current = fetch("/api/staff/orders", { cache: "no-store" }).then(
+      (orderRequest.current = fetch("/api/gateway/staff/orders", { cache: "no-store" }).then(
         async (response) => ({
           response,
           result: (await response.json()) as OrderLoadResult["result"],
@@ -131,7 +131,7 @@ export default function StaffOrdersPage() {
     setMessage("");
     try {
       const response = await fetch(
-        `/api/staff/orders/${encodeURIComponent(orderNumber)}`,
+        `/api/gateway/staff/orders/${encodeURIComponent(orderNumber)}`,
         {
           method: "PATCH",
           headers: { "Content-Type": "application/json" },
